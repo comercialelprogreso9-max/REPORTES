@@ -631,7 +631,7 @@
     <!-- ============================================================ -->
     <div id="tab-venta" class="tab-content">
         <h2 class="title-comprobante" style="text-align:center; font-size:18px; margin:0 0 15px 0; color:#0f3460;">
-            🧾 Facturación - CONTADO
+            🧾 Facturación
         </h2>
 
         <!-- Datos de la factura -->
@@ -698,12 +698,6 @@
             TOTAL: <span id="monedaTotal">C$</span> <span id="totalVenta">0.00</span>
         </div>
 
-        <!-- Información de la imprenta -->
-        <div style="font-size:8px; color:#888; text-align:center; padding:5px; border-top:1px solid #ddd; margin-top:8px;">
-            Imprenta La Nueva Jerusalén, Matagalpa, Contiguo a Gobernación Telef. 2772-7575 AIMP/15/0009/02-2025
-            <br />Ruc: 4413007920010R ACF/15/2672/12-2025 OT:2682/12-2025 10 Block O/c 001-500 F 15/12/2025
-        </div>
-
         <!-- Firmas -->
         <div class="firmas">
             <div class="firma-item">
@@ -729,7 +723,7 @@
 
     <footer>
         COMERCIAL "EL PROGRESO" · Tel. +505 81295540 · Nicaragua
-        <br />Prop: Lesbia Maria Ochoa Barrera · RUC: 4412802880002S
+        <br />Dirección: Colegio San Fco. ½ al Norte, Matagalpa
     </footer>
 </div>
 
@@ -1049,6 +1043,7 @@
                 doc.setFontSize(8);
                 doc.setTextColor(150);
                 doc.text('COMERCIAL "EL PROGRESO" · Tel. +505 81295540 · Nicaragua', pageWidth / 2, y, { align: 'center' });
+                doc.text('Dirección: Colegio San Fco. ½ al Norte, Matagalpa', pageWidth / 2, y + 5, { align: 'center' });
 
                 doc.save(`Comprobante_${numero}.pdf`);
 
@@ -1243,10 +1238,9 @@
                 doc.setFontSize(7);
                 doc.setTextColor(200, 200, 200);
                 doc.setFont('helvetica', 'normal');
-                doc.text('Prop: Lesbia Maria Ochoa Barrera', margin + 40, 22);
-                doc.text('Dirección: Colegio San Fco. ½ al Norte, Matagalpa', margin + 40, 28);
-                doc.text('RUC: 4412802880002S · Cel: 8129-5540', margin + 40, 34);
-                doc.text('Especializado en Tecnología', margin + 40, 40);
+                doc.text('Dirección: Colegio San Fco. ½ al Norte, Matagalpa', margin + 40, 22);
+                doc.text('Especializado en Tecnología', margin + 40, 28);
+                doc.text('Tel. +505 81295540', margin + 40, 34);
 
                 doc.setDrawColor(233, 69, 96);
                 doc.setLineWidth(2);
@@ -1258,7 +1252,7 @@
                 doc.setFontSize(18);
                 doc.setTextColor(15, 52, 96);
                 doc.setFont('helvetica', 'bold');
-                doc.text('FACTURACIÓN - CONTADO', pageWidth / 2, y, { align: 'center' });
+                doc.text('FACTURACIÓN', pageWidth / 2, y, { align: 'center' });
 
                 y += 8;
                 doc.setDrawColor(15, 52, 96);
@@ -1391,9 +1385,9 @@
 
                 doc.setFontSize(6);
                 doc.setTextColor(150);
-                doc.text('Imprenta La Nueva Jerusalén, Matagalpa, Contiguo a Gobernación Telef. 2772-7575 AIMP/15/0009/02-2025', pageWidth / 2, y, { align: 'center' });
+                doc.text('COMERCIAL "EL PROGRESO" · Tel. +505 81295540 · Nicaragua', pageWidth / 2, y, { align: 'center' });
                 y += 4;
-                doc.text('Ruc: 4413007920010R ACF/15/2672/12-2025 OT:2682/12-2025 10 Block O/c 001-500 F 15/12/2025', pageWidth / 2, y, { align: 'center' });
+                doc.text('Dirección: Colegio San Fco. ½ al Norte, Matagalpa', pageWidth / 2, y, { align: 'center' });
 
                 doc.save(`Factura_${numero}.pdf`);
 
