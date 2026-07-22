@@ -8,6 +8,7 @@
     <!-- Librería para PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         * {
@@ -493,7 +494,102 @@
             color: #e94560;
             font-size: 20px;
         }
-
+ 
+        /* FLYER / BANNER */
+        .flyer-section {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+ 
+        .flyer-preview {
+            width: 100%;
+            max-width: 720px;
+            min-height: 380px;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.18);
+            background: linear-gradient(135deg, #0f3460 0%, #16213e 55%, #1e487a 100%);
+            color: white;
+            position: relative;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+ 
+        .flyer-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: rgba(233, 69, 96, 0.95);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            width: fit-content;
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.2);
+        }
+ 
+        .flyer-image {
+            width: 100%;
+            min-height: 240px;
+            max-height: 260px;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+            background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.2));
+        }
+ 
+        .flyer-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+ 
+        .flyer-title {
+            font-size: clamp(1.9rem, 2.2vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+ 
+        .flyer-subtitle {
+            font-size: 1rem;
+            opacity: 0.85;
+            line-height: 1.5;
+            max-width: 90%;
+        }
+ 
+        .flyer-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+ 
+        .flyer-footer span {
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+ 
+        .flyer-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b81 100%);
+            color: white;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            box-shadow: 0 18px 35px rgba(233, 69, 96, 0.25);
+        }
+ 
         /* CAMPO OBLIGATORIO */
         .required {
             color: #e94560;
@@ -544,6 +640,9 @@
                 background: #0f3460;
                 color: white;
             }
+            .flyer-preview {
+                min-height: 320px;
+            }
         }
     </style>
 </head>
@@ -568,6 +667,7 @@
     <div class="tabs">
         <button class="tab-btn active" data-tab="tab-entrega">📋 Comprobante de Entrega</button>
         <button class="tab-btn" data-tab="tab-venta">🧾 Facturación / Ventas</button>
+        <button class="tab-btn" data-tab="tab-flyer">🎨 Flyer / Banner</button>
     </div>
 
     <!-- ============================================================ -->
@@ -715,6 +815,54 @@
         <div class="acciones">
             <button class="btn btn-agregar" onclick="agregarFilaVenta()">➕ Producto</button>
             <button class="btn btn-guardar" onclick="generarPDFVenta()">📄 Generar Factura PDF</button>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PESTAÑA 3: FLYER / BANNER -->
+    <!-- ============================================================ -->
+    <div id="tab-flyer" class="tab-content">
+        <h2 class="title-comprobante" style="text-align:center; font-size:18px; margin:0 0 15px 0; color:#0f3460;">
+            🎨 Flyer Profesional para Laptop
+        </h2>
+
+        <div class="form-group">
+            <label>
+                <span>🖼️</span> Imagen del banner <span class="required">*</span>
+                <input type="file" id="flyerImageInput" accept="image/*" />
+            </label>
+            <label>
+                <span>✏️</span> Título principal
+                <input type="text" id="flyerTitle" placeholder="Nueva Laptop Gamer 2026" />
+            </label>
+            <label>
+                <span>📝</span> Subtítulo
+                <input type="text" id="flyerSubtitle" placeholder="Oferta exclusiva por tiempo limitado" />
+            </label>
+            <label>
+                <span>💰</span> Precio
+                <input type="text" id="flyerPrice" placeholder="C$ 24,999" />
+            </label>
+        </div>
+
+        <div class="flyer-section">
+            <div class="flyer-preview" id="flyerPreview">
+                <div class="flyer-badge">Oferta Especial</div>
+                <img src="Captura de pantalla 2026-07-16 114738.png" alt="Banner Laptop" class="flyer-image" id="flyerImage" />
+                <div class="flyer-copy">
+                    <div class="flyer-title" id="flyerTitlePreview">Nueva Laptop Gamer 2026</div>
+                    <div class="flyer-subtitle" id="flyerSubtitlePreview">Oferta exclusiva por tiempo limitado</div>
+                </div>
+                <div class="flyer-footer">
+                    <span id="flyerPricePreview">C$ 24,999</span>
+                    <span class="flyer-cta">¡Compra ahora!</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="acciones">
+            <button class="btn btn-agregar" onclick="descargarFlyerImagen()">📥 Descargar Imagen</button>
+            <button class="btn btn-guardar" onclick="generarFlyerPDF()">📄 Descargar Flyer PDF</button>
         </div>
     </div>
 
@@ -1396,7 +1544,76 @@
                 mostrarMensaje('⚠️ Error al generar la factura.', true);
             }
         }
-
+ 
+        // ============================================================
+        // FLYER / BANNER
+        // ============================================================
+        const flyerImageInput = document.getElementById('flyerImageInput');
+        const flyerImage = document.getElementById('flyerImage');
+        const flyerTitle = document.getElementById('flyerTitle');
+        const flyerSubtitle = document.getElementById('flyerSubtitle');
+        const flyerPrice = document.getElementById('flyerPrice');
+        const flyerTitlePreview = document.getElementById('flyerTitlePreview');
+        const flyerSubtitlePreview = document.getElementById('flyerSubtitlePreview');
+        const flyerPricePreview = document.getElementById('flyerPricePreview');
+        const flyerPreview = document.getElementById('flyerPreview');
+ 
+        function actualizarFlyerPreview() {
+            flyerTitlePreview.textContent = flyerTitle.value.trim() || 'Nueva Laptop Gamer 2026';
+            flyerSubtitlePreview.textContent = flyerSubtitle.value.trim() || 'Oferta exclusiva por tiempo limitado';
+            flyerPricePreview.textContent = flyerPrice.value.trim() || 'C$ 24,999';
+        }
+ 
+        function cargarImagenFlyer(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) {
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                flyerImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+ 
+        async function descargarFlyerImagen() {
+            try {
+                const canvas = await html2canvas(flyerPreview, { backgroundColor: null, scale: 2 });
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = 'Flyer_ElProgreso.png';
+                link.click();
+                mostrarMensaje('✅ Imagen del flyer descargada');
+            } catch (error) {
+                console.error('Error descarga de imagen:', error);
+                mostrarMensaje('⚠️ Error al descargar la imagen.', true);
+            }
+        }
+ 
+        async function generarFlyerPDF() {
+            try {
+                const canvas = await html2canvas(flyerPreview, { backgroundColor: null, scale: 2 });
+                const imgData = canvas.toDataURL('image/png');
+                const doc = new jspdf.jsPDF('p', 'mm', 'a4');
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const imgWidth = pageWidth;
+                const imgHeight = (canvas.height * pageWidth) / canvas.width;
+                const topMargin = (pageHeight - imgHeight) / 2;
+                doc.addImage(imgData, 'PNG', 0, Math.max(10, topMargin), imgWidth, imgHeight);
+                doc.save('Flyer_ElProgreso.pdf');
+                mostrarMensaje('✅ Flyer PDF descargado');
+            } catch (error) {
+                console.error('Error PDF flyer:', error);
+                mostrarMensaje('⚠️ Error al generar el PDF del flyer.', true);
+            }
+        }
+ 
+        flyerTitle.addEventListener('input', actualizarFlyerPreview);
+        flyerSubtitle.addEventListener('input', actualizarFlyerPreview);
+        flyerPrice.addEventListener('input', actualizarFlyerPreview);
+        flyerImageInput.addEventListener('change', cargarImagenFlyer);
+ 
         // ============================================================
         // INICIALIZAR
         // ============================================================
@@ -1405,6 +1622,7 @@
             fechaFactura.value = setFechaNicaragua();
             reiniciarEntrega();
             reiniciarVenta();
+            actualizarFlyerPreview();
         });
 
         // Exponer funciones para usar en HTML
@@ -1415,6 +1633,8 @@
         window.calcularTotalVenta = calcularTotalVenta;
         window.eliminarFilaEntrega = eliminarFilaEntrega;
         window.eliminarFilaVenta = eliminarFilaVenta;
+        window.descargarFlyerImagen = descargarFlyerImagen;
+        window.generarFlyerPDF = generarFlyerPDF;
 
     })();
 </script>
